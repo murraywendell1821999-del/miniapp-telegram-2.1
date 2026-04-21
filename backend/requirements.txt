@@ -1,0 +1,10 @@
+# backend/app/requirements.txt (add aiogram, httpx)
+fastapi
+uvicorn[standard]
+sqlalchemy==2.0.27
+asyncpg
+pydantic
+aiodns
+python-dotenv
+httpx
+aiogram==3.0.0b7

@@ -1,0 +1,46 @@
+# docker-compose.yml
+# Defines services for backend, frontend and PostgreSQL.
+# Uses docker networks for isolation.
+version: "3.8"
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: echo
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - echo_net
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - .env
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/echo
+    ports:
+      - "8000:8000"
+    networks:
+      - echo_net
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - echo_net
+volumes:
+  db_data:
+
+networks:
+  echo_net:
+    driver: bridge
