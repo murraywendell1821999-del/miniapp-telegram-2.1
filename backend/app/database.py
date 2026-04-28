@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import os
 import asyncio
-from contextlib import asynccontextmanager
+from typing import AsyncGenerator
 
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
@@ -23,8 +23,8 @@ DATABASE_URL = os.getenv(
 engine = create_async_engine(DATABASE_URL, echo=False, future=True)
 AsyncSessionLocal = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
-@asynccontextmanager
-async def get_db() -> AsyncSession:
+# УБРАЛИ декоратор @asynccontextmanager
+async def get_db() -> AsyncGenerator[AsyncSession, None]:
     """Provide an async session for dependency injection.
 
     The session is automatically closed after the request.

@@ -1,6 +1,3 @@
-# docker-compose.yml
-# Defines services for backend, frontend and PostgreSQL.
-# Uses docker networks for isolation.
 version: "3.8"
 services:
   db:
@@ -19,7 +16,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     env_file:
-      - .env
+      - backend/.env
     depends_on:
       - db
     environment:
@@ -30,12 +27,12 @@ services:
       - echo_net
   frontend:
     build:
-      context: .
-      dockerfile: frontend/Dockerfile
+      context: frontend
+      dockerfile: Dockerfile
     depends_on:
       - backend
     ports:
-      - "80:80"
+      - "8080:80"
     networks:
       - echo_net
 volumes:

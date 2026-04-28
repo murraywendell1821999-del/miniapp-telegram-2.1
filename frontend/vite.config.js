@@ -1,4 +1,3 @@
-# frontend/vite.config.js (add base path for deployment if needed)
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 

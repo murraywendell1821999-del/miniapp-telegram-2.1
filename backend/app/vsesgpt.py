@@ -45,8 +45,11 @@ class ChatClient:
         try:
             resp = await self._post(payload, PRIMARY_MODEL)
             return resp["choices"][0]["message"]["content"]
+        except httpx.TimeoutException:
+            fallback_resp = await self._post(payload, FALLBACK_MODEL)
+            return fallback_resp["choices"][0]["message"]["content"]
         except httpx.HTTPStatusError as exc:
-            if exc.response.status_code >= 500 or exc.code in {"request_timeout"}:
+            if exc.response.status_code >= 500:
                 fallback_resp = await self._post(payload, FALLBACK_MODEL)
                 return fallback_resp["choices"][0]["message"]["content"]
             raise VsesgptError(f"VseGPT error: {exc.response.status_code}") from exc
