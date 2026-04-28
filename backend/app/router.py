@@ -374,7 +374,7 @@ async def get_bots() -> dict:
                 "name": v["name"],
                 "age": v["age"],
                 "profession": v["profession"],
-                "greeting": v["greeting"],
+                "greeting": v.get("greeting", ""),
                 "avatar": v["avatar"],
                 "color": v["color"],
                 "traits_positive": v["traits_positive"],
